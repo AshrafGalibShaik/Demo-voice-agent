@@ -3,14 +3,15 @@ const body = document.body;
 const WS = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained';
 const PROBLEM = {
   mic: 'Please allow the microphone in your browser, then try again.',
-  no_key: 'The Google key is missing. Paste it in key.txt after KEY= and try again.',
-  bad_key: 'Google didn’t accept the key. Check key.txt.',
+  no_key: 'The Google key isn’t set yet.',
+  bad_key: 'Google didn’t accept the key.',
   limit: 'Today’s free calls are used up, or there were too many in a minute. Wait a minute and try again.',
-  server: 'The demo isn’t running. Open start-demo.bat and reload this page.',
+  server: 'The demo isn’t answering. Reload the page and try again.',
   dropped: 'The call dropped. Please try again.',
   google: 'The call couldn’t connect. Please try again.',
 };
 let call = null;
+let desk; // this visitor's demo orders, kept only in this tab
 
 function paint(state) {
   body.dataset.state = state;
@@ -28,7 +29,8 @@ async function post(path, data) {
 }
 
 async function start() {
-  const c = call = { id: crypto.randomUUID(), ready: false, sources: new Set(), playAt: 0, jobs: 0, level: 0, fresh: true, said: '' };
+  if (desk) desk.draft = null;
+  const c = call = { ready: false, sources: new Set(), playAt: 0, jobs: 0, level: 0, fresh: true, said: '' };
   $('notice').hidden = true;
   $('caption').textContent = '';
   paint('connecting');
@@ -140,17 +142,21 @@ async function tools(c, list) {
   if (list.some((f) => f.name === 'hang_up')) { c.ending = true; return; }
   c.jobs++;
   try {
-    const functionResponses = await Promise.all(list.map(async ({ id, name, args }) => {
+    const functionResponses = [];
+    for (const { id, name, args } of list) {
       let response;
       try {
-        response = await post('/api/tool', { name, args, call: c.id });
-        if (c === call) show(name, response);
+        const r = await post('/api/tool', { name, args, state: desk });
+        if (c !== call) return;
+        desk = r.state;
+        response = r.result;
+        show(name, response);
       } catch (err) {
         console.error(err);
         response = { error: 'The lookup failed. Say sorry and offer the phone number.' };
       }
-      return { id, name, response };
-    }));
+      functionResponses.push({ id, name, response });
+    }
     if (c === call && c.ws?.readyState === 1) c.ws.send(JSON.stringify({ toolResponse: { functionResponses } }));
   } finally { c.jobs--; }
 }

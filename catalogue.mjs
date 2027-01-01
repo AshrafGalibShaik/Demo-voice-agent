@@ -131,8 +131,8 @@ async function pull() {
   const items = shape(products, variations);
   if (items.length < 5) throw new Error('gosahaja.com returned too few products');
   const fresh = { at: Date.now(), items };
-  await mkdir(new URL('./data/', import.meta.url), { recursive: true });
-  await writeFile(SAVED, JSON.stringify(fresh));
+  // Vercel's disk is read-only, so saving is optional.
+  await mkdir(new URL('./data/', import.meta.url), { recursive: true }).then(() => writeFile(SAVED, JSON.stringify(fresh))).catch(() => {});
   return fresh;
 }
 
@@ -146,7 +146,8 @@ export async function catalogue() {
   } catch (err) {
     console.warn('Live prices unavailable:', err.message);
     if (!cache) {
-      try { cache = JSON.parse(await readFile(SAVED, 'utf8')); } catch { throw new Error('No live or saved prices'); }
+      const saved = await readFile(SAVED, 'utf8').catch(() => readFile(new URL('./saved-products.json', import.meta.url), 'utf8'));
+      return { ...JSON.parse(saved), live: false };
     }
     return { ...cache, live: false };
   }
