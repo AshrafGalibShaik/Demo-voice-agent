@@ -13,7 +13,7 @@ It answers questions, checks live prices and stock on gosahaja.com, takes orders
 `key.txt` is ignored by git. Never commit it.
 
 ## Run it on Vercel
-Import the repo, add `GEMINI_API_KEY` under Settings, Environment Variables, and redeploy. `VOICE` is optional. Everyone who opens the link shares the same free daily limit.
+Import the repo, add `KEY` (or `GEMINI_API_KEY`) under Settings, Environment Variables, and redeploy. `VOICE` is optional. Everyone who opens the link shares the same free daily limit.
 
 ## Try saying
 - నవర బియ్యం ధర ఎంత?

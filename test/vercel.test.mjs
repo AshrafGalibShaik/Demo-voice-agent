@@ -13,5 +13,6 @@ test('other sites and missing keys are refused', async () => {
   assert.equal((await ask(token, {}, 'https://evil.example')).status, 403);
   assert.equal((await ask(token, {}, '')).status, 403);
   delete process.env.GEMINI_API_KEY;
+  delete process.env.KEY;
   assert.equal((await (await ask(token, {})).json()).error, 'no_key');
 });
