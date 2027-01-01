@@ -1,0 +1,57 @@
+@font-face{font-family:Figtree;src:url(/fonts/figtree-latin.woff2) format('woff2');font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Figtree;src:url(/fonts/figtree-latin-ext.woff2) format('woff2');font-weight:400 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4}
+@font-face{font-family:Tammudu;src:url(/fonts/baloo-tammudu-telugu.woff2) format('woff2');font-weight:400 800;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+200C-200D,U+25CC}
+
+:root{--lime:#C3EF12;--forest:#0E3A1C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:grid;grid-template:auto 1fr auto/minmax(0,1fr);justify-items:center;min-height:100dvh;padding:clamp(20px,4vh,40px) 24px clamp(16px,2.5vh,28px);overflow-x:hidden;background:var(--lime);color:var(--forest);font:500 19px/1.4 Figtree,Tammudu,system-ui,sans-serif}
+p{margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--forest);outline-offset:5px}
+
+.logo{width:190px;aspect-ratio:1136.89/278.69;background:url(/img/logo-forest.svg) center/contain no-repeat}
+main{display:flex;align-items:center;justify-content:center;gap:clamp(32px,6vw,100px);width:100%;padding:12px 0}
+.talk{display:flex;flex-direction:column;align-items:center;width:min(100%,600px);text-align:center}
+
+#button{min-height:88px;padding:0 60px;border:0;border-radius:60px;background:var(--forest);color:var(--lime);font:700 32px/1 Figtree,sans-serif;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.5,.5,1),min-height .3s,font-size .3s,padding .3s}
+#button:hover{transform:scale(1.05)}
+#button:active{transform:scale(.96)}
+body[data-state=live] #button{min-height:56px;padding:0 32px;font-size:20px}
+#notice{margin-top:24px;max-width:28em;font-weight:600}
+
+/* The agent rises into the page when the call connects. */
+#agent{width:min(74vw,46vh,440px);height:0;opacity:0;overflow:visible;transform:translateY(60vh) scale(.7)}
+body[data-state=live] #agent{height:auto;opacity:1;transform:none;transition:transform .75s cubic-bezier(.25,1.35,.4,1),opacity .2s}
+.head,.ear,.sprout{fill:var(--forest)}
+.band,.boom{fill:none;stroke:var(--forest);stroke-width:18;stroke-linecap:round}
+.boom{stroke-width:14}
+.ear{stroke:var(--lime);stroke-width:9}
+.eyes{fill:var(--lime);transform-origin:300px 352px;animation:blink 4.6s infinite}
+.mouth{fill:var(--lime);stroke:var(--lime);stroke-width:15;stroke-linecap:round;stroke-linejoin:round}
+.sway{transform-origin:300px 600px;transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+body[data-mode=listening] .sway{transform:rotate(-3.5deg)}
+body[data-mode=checking] .sway{transform:rotate(4deg)}
+body[data-mode=checking] .eyes{animation:none;translate:14px -20px;transition:translate .3s}
+#caption{display:none;align-items:center;justify-content:center;min-height:3.9em;margin:10px 0 14px;max-width:24em;font-size:24px;font-weight:600;line-height:1.3;text-wrap:balance}
+body[data-state=live] #caption{display:flex}
+
+#card{width:min(100%,400px);padding:28px 30px;border-radius:32px;background:var(--forest);color:#fff;animation:in .5s cubic-bezier(.25,1.3,.4,1)}
+#card h2{margin:0 0 16px;color:var(--lime);font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.03em}
+#card ul{list-style:none;margin:0;padding:0}
+#card li,#card .total{display:flex;justify-content:space-between;gap:20px;padding:7px 0;font-weight:600}
+#card li span:last-child,#card .total span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+#card small{display:block;font-size:16px;font-weight:500;opacity:.85}
+#card .total{margin-top:10px;color:var(--lime);font-size:26px;font-weight:800}
+#card .who{margin-top:14px;font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+
+footer{font-size:16px}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+@keyframes in{from{opacity:0;transform:translateY(40px) scale(.94)}}
+
+@media(max-width:860px){
+  main{flex-direction:column;gap:22px}
+  #agent{width:min(62vw,32vh)}
+  #caption{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

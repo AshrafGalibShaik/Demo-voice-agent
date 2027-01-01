@@ -1,0 +1,6 @@
+Your Google AI Studio key. Keep this file private. Do not turn on billing for the key.
+
+KEY=
+
+To try another voice, change this name. Hear them at aistudio.google.com/live
+VOICE=te-in-csagent-5

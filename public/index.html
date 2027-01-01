@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gosahaja customer care</title>
+<link rel="icon" href="/img/small-forest.svg">
+<link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-state="idle">
+<div class="logo" role="img" aria-label="gosahaja"></div>
+
+<main>
+  <div class="talk">
+    <svg id="agent" viewBox="0 -54 600 680" aria-hidden="true">
+      <g class="sway">
+        <path class="sprout" transform="translate(300 40) rotate(-40) scale(2.15) translate(-454.5 -379.3)" d="M489.00 350.33C478.67 353.33 468.33 353.33 451.33 353.33C434.00 353.33 422.67 365.33 422.67 378.67C422.67 384.00 423.33 387.33 425.00 391.00C422.33 396.00 420.67 401.67 420.00 408.33L423.33 408.33C426.67 384.67 447.33 371.00 471.00 366.67C452.67 375.33 438.67 386.00 429.00 398.00C435.33 401.33 442.33 403.00 450.67 403.00C475.00 403.00 489.33 384.33 489.00 350.33Z"/>
+        <path class="band" d="M62 372A238 238 0 0 1 538 372"/>
+        <circle class="head" cx="300" cy="380" r="206"/>
+        <rect class="ear" x="28" y="318" width="74" height="134" rx="34"/>
+        <rect class="ear" x="498" y="318" width="74" height="134" rx="34"/>
+        <path class="boom" d="M66 440C72 540 130 596 196 604"/>
+        <circle class="ear" cx="204" cy="603" r="19"/>
+        <g class="eyes"><ellipse cx="226" cy="352" rx="21" ry="29"/><ellipse cx="374" cy="352" rx="21" ry="29"/></g>
+        <path id="mouth" class="mouth"/>
+      </g>
+    </svg>
+    <p id="caption" aria-live="polite"></p>
+    <button type="button" id="button">Talk to us</button>
+    <p id="notice" role="alert" hidden></p>
+  </div>
+  <section id="card" aria-live="polite" hidden></section>
+</main>
+
+<footer>Demo. Orders placed here aren’t real.</footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
