@@ -111,7 +111,7 @@ function receive(c, m, resumed) {
   if (m.setupComplete) {
     c.ready = true;
     paint('live');
-    say(c, { text: '[The call has just connected. Greet them like a friendly customer care person, in one short line: a Telugu namaskaram, that you are the AI assistant from GoSahaja, and how can you help. Mix Telugu and English the way people do. Do not ask which language they want.]' });
+    say(c, { text: '[The call has just connected. Greet them like a friendly customer care person, in one short line: a Telugu namaskaram, that this is GoSahaja customer care, and how can you help. Mix Telugu and English the way people do. Do not ask which language they want.]' });
     return;
   }
   if (m.toolCall) tools(c, m.toolCall.functionCalls ?? []);
